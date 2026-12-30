@@ -3,10 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "hexo generate",
-    "clean": "hexo clean",
-    "deploy": "hexo deploy",
-    "server": "hexo server"
+    "build": "node site/build.mjs",
+    "clean": "rm -rf public",
+    "deploy": "node site/build.mjs && hexo deploy",
+    "dev": "node site/serve.mjs",
+    "new": "node site/new.mjs",
+    "server": "node site/serve.mjs"
   },
   "hexo": {
     "version": "7.1.1"

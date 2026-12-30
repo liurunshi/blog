@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#141330"/>
+      <stop offset="60%" stop-color="#060916"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#8b5cf6" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <!-- Split beam paths -->
+  <g filter="url(#glow)" fill="none" stroke-linecap="round">
+    <path d="M 110 315 L 540 315" stroke="url(#beam)" stroke-width="5"/>
+    <path d="M 600 315 C 740 315 760 190 1090 190" stroke="#00f0ff" stroke-width="3.5"/>
+    <path d="M 600 315 C 740 315 760 440 1090 440" stroke="#a855f7" stroke-width="3.5"/>
+  </g>
+  <!-- Central routing prism (443 port) -->
+  <g filter="url(#glow)">
+    <polygon points="600,190 710,315 600,440 490,315" fill="#091224" fill-opacity="0.88" stroke="#00f0ff" stroke-width="2.2"/>
+    <polygon points="600,235 668,315 600,395 532,315" fill="none" stroke="#8b5cf6" stroke-width="1.6"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" text-anchor="middle" font-size="14" letter-spacing="2">
+    <text x="275" y="294" fill="#67e8f9">HTTPS :443</text>
+    <text x="600" y="320" fill="#ffffff" font-weight="700">SNI</text>
+    <text x="955" y="170" fill="#00f0ff">XTLS · 127.0.0.1:8001</text>
+    <text x="955" y="472" fill="#c084fc">WEB · 127.0.0.1:8002</text>
+  </g>
+  <!-- HUD corners -->
+  <g stroke="#8b5cf6" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M 38 78 L 38 38 L 78 38"/>
+    <path d="M 1122 38 L 1162 38 L 1162 78"/>
+    <path d="M 38 552 L 38 592 L 78 592"/>
+    <path d="M 1122 592 L 1162 592 L 1162 552"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" fill="#c084fc" fill-opacity="0.8" font-size="14" letter-spacing="3">
+    <text x="58" y="64">NETWORK // NGINX + XRAY</text>
+    <text x="1142" y="576" text-anchor="end">SYS.04</text>
+  </g>
+</svg>

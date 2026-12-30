@@ -52,6 +52,14 @@ jobs:
         run: |
           npm install
 
-      - name: Deploy hexo
+      - name: Build site
         run: |
-          npm run deploy
+          npm run build
+
+      - name: Deploy to GitHub Pages
+        run: |
+          cp -r public/* .deploy_git/
+          cd .deploy_git
+          git add -A
+          git commit -m "deploy: $(date '+%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
+          git push origin ${{ env.DEPLOY_BRANCH }}
