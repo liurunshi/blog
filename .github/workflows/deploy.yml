@@ -62,4 +62,4 @@ jobs:
           cd .deploy_git
           git add -A
           git commit -m "deploy: $(date '+%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
-          git push origin ${{ env.DEPLOY_BRANCH }}
+          git push git@github.com:${{ env.DEPLOY_REPO }}.git ${{ env.DEPLOY_BRANCH }}
