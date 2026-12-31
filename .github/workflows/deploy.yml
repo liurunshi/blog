@@ -42,8 +42,8 @@ jobs:
         run: |
           sudo timedatectl set-timezone "Asia/Shanghai"
           mkdir -p ~/.ssh/
-          echo "$HEXO_DEPLOY_PRI" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
+          echo "$HEXO_DEPLOY_PRI" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
           ssh-keyscan github.com >> ~/.ssh/known_hosts
           git config --global user.name $GIT_USER
           git config --global user.email $GIT_EMAIL
@@ -62,4 +62,4 @@ jobs:
           cd .deploy_git
           git add -A
           git commit -m "deploy: $(date '+%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
-          git push git@github.com:${{ env.DEPLOY_REPO }}.git ${{ env.DEPLOY_BRANCH }}
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes" git push git@github.com:${{ env.DEPLOY_REPO }}.git ${{ env.DEPLOY_BRANCH }}
